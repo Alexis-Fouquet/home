@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, game-mode, ... }:
 {
   home.packages = with pkgs; [
     # TODO: why I have this?
@@ -7,6 +7,8 @@
     godot-mono
     # TODO: find integrations and CLI apps
     anki
+  ] ++ lib.optionals game-mode [
+    heroic
   ];
 
   programs = {
