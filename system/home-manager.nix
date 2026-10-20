@@ -34,10 +34,10 @@
     fzf = {
       enable = true;
       enableZshIntegration = true;
-      changeDirWidgetOptions = [
+      changeDirWidget.options = [
         "--preview 'ls {}'"
       ];
-      fileWidgetOptions = [
+      fileWidget.options = [
         "--preview 'bat {} -r :10'"
       ];
     };

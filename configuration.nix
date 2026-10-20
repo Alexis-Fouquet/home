@@ -128,7 +128,7 @@
     };
     games = {
       isNormalUser = true;
-      description = "User for games and anything not related to work";
+      description = "Secondary user";
       extraGroups = [
         "networkmanager"
       ];
