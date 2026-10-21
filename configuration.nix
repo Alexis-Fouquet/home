@@ -35,6 +35,12 @@
     "flakes"
   ];
 
+  # To be safe even before an update
+  security.pki.caCertificateBlacklist = [
+    "Comodo AAA Services root"
+    "emSign ECC Root CA - G3"
+  ];
+
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
