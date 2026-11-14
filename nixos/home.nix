@@ -6,7 +6,7 @@
     nix-tree
     godot-mono
     # TODO: find integrations and CLI apps
-    anki
+    # anki
   ] ++ lib.optionals game-mode [
     heroic
   ];
