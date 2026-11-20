@@ -23,8 +23,9 @@
     enable = true;
     nixpkgs.source = inputs.nixpkgs;
 
-    colorschemes.tokyonight = {
+    colorschemes.catppuccin = {
       enable = true;
+      settings.flavor = "mocha";
     };
 
     plugins = {
@@ -50,7 +51,11 @@
 
       web-devicons.enable = true;
       notify.enable = true;
-      lualine.enable = true;
+      lualine.enable = false;
+      mini-statusline = {
+          enable = true;
+          settings.use_icons = true;
+      };
 
       fugitive = {
         enable = true;
