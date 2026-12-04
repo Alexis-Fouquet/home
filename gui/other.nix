@@ -11,7 +11,10 @@
   home.packages = [
     # Just to have Zotero 8
     # unstable.zotero
-    pkgs.obsidian
+    # In configuration.nix or home.nix
+    (pkgs.obsidian.override {
+      electron = pkgs.electron_42;
+    })
   ];
 
   programs.zen-browser.enable = true;
