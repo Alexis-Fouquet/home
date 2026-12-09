@@ -4,6 +4,7 @@
   game-mode,
   config,
   dms-plugin-registry,
+  stable,
   ...
 }:
 {
@@ -75,9 +76,9 @@
   };
 
   services.paperless = {
-    enable = false;
+    enable = true;
     # OpenCV takes 1h to compile, keep stable instead
-    # package = stable.paperless-ngx;
+    package = stable.paperless-ngx;
     settings = {
       PAPERLESS_CONSUMER_IGNORE_PATTERN = [
         "*.csv"
@@ -203,6 +204,10 @@
       "cuda_nvprune"
       "cuda_cuxxfilt"
       "cuda_sanitizer_api"
+      "libnvvm"
+      "cccl"
+      "cuda_crt"
+      "libnvjpeg"
     ];
 
   virtualisation.docker = {
