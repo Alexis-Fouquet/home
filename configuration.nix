@@ -76,7 +76,7 @@
   };
 
   services.paperless = {
-    enable = true;
+    enable = false;
     # OpenCV takes 1h to compile, keep stable instead
     package = stable.paperless-ngx;
     settings = {
