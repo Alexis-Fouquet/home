@@ -30,6 +30,11 @@
       url = "github:AvengeMedia/dms-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware.inputs.nixpkgs.follows = "nixpkgs";
+
+    flake-parts.url = "github:hercules-ci/flake-parts";
   };
 
   outputs =
@@ -43,6 +48,7 @@
       nix-index-database,
       stable-pkgs,
       dms-plugin-registry,
+      nixos-hardware,
       ...
     }:
     let
@@ -77,6 +83,7 @@
           stable = stable;
           inputs = inputs;
           dms-plugin-registry = dms-plugin-registry;
+          hardware = nixos-hardware;
         };
       home =
         {
@@ -100,11 +107,11 @@
         };
     in
     {
-      nixosConfigurations.nixos =
+      nixosConfigurations.framework =
         let
           ext = extra {
-            username = throw "No username on nixos";
-            userpath = throw "No userpath on nixos";
+            username = throw "No username";
+            userpath = throw "No userpath";
             on-nixos = true;
             at-epita = false;
             game-mode = global-game-mode;

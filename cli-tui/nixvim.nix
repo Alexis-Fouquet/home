@@ -4,17 +4,12 @@
   on-nixos,
   at-epita,
   debug,
-  pkgs,
   inputs,
   ...
 }:
 {
   imports = [
     nixvim.homeModules.nixvim
-  ];
-
-  home.packages = [
-    pkgs.wakatime-cli
   ];
 
   programs.ripgrep.enable = true;
@@ -46,7 +41,6 @@
         };
       };
 
-      wakatime.enable = true;
       neo-tree.enable = true;
 
       web-devicons.enable = true;

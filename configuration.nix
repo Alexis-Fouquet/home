@@ -5,6 +5,7 @@
   config,
   dms-plugin-registry,
   stable,
+  hardware,
   ...
 }:
 {
@@ -13,6 +14,7 @@
     # Impure - generated per computer - impure even with a symlink
     ./hardware-configuration.nix
     dms-plugin-registry.nixosModules.default
+    hardware.nixosModules.framework-amd-ai-300-series
   ];
 
   # Enable bluetooth
@@ -31,12 +33,13 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
+  nix.settings.auto-optimise-store = true;
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
 
-  networking.hostName = "nixos";
+  networking.hostName = "framework";
   networking.networkmanager.enable = true;
 
   time.timeZone = "Europe/Paris";
@@ -225,12 +228,12 @@
     dev.enable = true;
   };
 
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 8 * 1024;
-    }
-  ];
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+    priority = 100;
+  };
 
   # Games config
   services.xserver.videoDrivers = lib.mkIf game-mode [
